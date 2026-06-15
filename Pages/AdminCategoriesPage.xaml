@@ -1,0 +1,41 @@
+﻿<Page x:Class="ToyShop.Pages.AdminCategoriesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ToyShop.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Управление категориями">
+    <Grid Background="{StaticResource BackgroundColor}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="10">
+            <StackPanel>
+                <TreeView x:Name="tvCategories" SelectedItemChanged="TvCategories_SelectedItemChanged" Height="500"/>
+                <Button Content="➕ Добавить категорию" Style="{StaticResource PrimaryButtonStyle}" Margin="10" Click="AddCategory_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Margin="10">
+            <StackPanel Margin="15">
+                <TextBlock Text="Редактирование категории" FontWeight="Bold" FontSize="18"/>
+                <Label Content="Название"/>
+                <TextBox x:Name="tbName"/>
+                <Label Content="Родительская категория"/>
+                <ComboBox x:Name="cmbParent" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                <Label Content="Порядок сортировки"/>
+                <TextBox x:Name="tbSortOrder"/>
+                <Label Content="URL иконки"/>
+                <TextBox x:Name="tbIconUrl"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15">
+                    <Button Content="Сохранить" Style="{StaticResource PrimaryButtonStyle}" Width="100" Click="SaveCategory_Click"/>
+                    <Button Content="Удалить" Style="{StaticResource SecondaryButtonStyle}" Width="100" Margin="10,0,0,0" Click="DeleteCategory_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

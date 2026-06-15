@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f7f0bdcef0994859a44792c940afa5ae" Name="Diagram1">
+        <EntityTypeShape EntityType="ToyStoreModel.AgeGroups" Width="1.5" PointX="0.75" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Brands" Width="1.5" PointX="0.75" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.CartItems" Width="1.5" PointX="5.25" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Carts" Width="1.5" PointX="3" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Categories" Width="1.5" PointX="0.75" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.DeliveryMethods" Width="1.5" PointX="0.75" PointY="21.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.DiscountProducts" Width="1.5" PointX="8.25" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Discounts" Width="1.5" PointX="6" PointY="19.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Favorites" Width="1.5" PointX="5.25" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.OrderItems" Width="1.5" PointX="5.25" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Orders" Width="1.5" PointX="3" PointY="22.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.OrderStatuses" Width="1.5" PointX="0.75" PointY="24.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.PaymentMethods" Width="1.5" PointX="0.75" PointY="27" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.ProductImages" Width="1.5" PointX="5.25" PointY="24.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Products" Width="1.5" PointX="3" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.ProductViews" Width="1.5" PointX="8.25" PointY="8" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.ReviewLikes" Width="1.5" PointX="10.5" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Reviews" Width="1.5" PointX="8.25" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Roles" Width="1.5" PointX="3.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ToyStoreModel.Users" Width="1.5" PointX="6" PointY="4" IsExpanded="true" />
+        <AssociationConnector Association="ToyStoreModel.FK__Products__AgeGro__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Products__BrandI__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__CartItems__CartI__68487DD7" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__CartItems__Produ__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Carts__UserId__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Categorie__Paren__412EB0B6" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__DiscountP__Categ__1BC821DD" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Products__Catego__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Orders__Delivery__7A672E12" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__DiscountP__Disco__19DFD96B" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__DiscountP__Produ__1AD3FDA4" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Favorites__Produ__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Favorites__UserI__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__OrderItem__Order__7F2BE32F" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__OrderItem__Produ__00200768" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Orders__OrderSta__797309D9" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Orders__PaymentM__7B5B524B" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Orders__UserId__787EE5A0" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__ProductIm__Produ__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__ProductVi__Produ__123EB7A3" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Reviews__Product__07C12930" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__ProductVi__UserI__1332DBDC" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__ReviewLik__Revie__0D7A0286" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__ReviewLik__UserI__0E6E26BF" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Reviews__UserId__08B54D69" ManuallyRouted="false" />
+        <AssociationConnector Association="ToyStoreModel.FK__Users__RoleId__3D5E1FD2" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,55 @@
+﻿<Page x:Class="ToyShop.Pages.SpecialOffersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ToyShop.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Хиты и новинки">
+    <Grid Background="{StaticResource BackgroundColor}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Margin="20,20,20,10" Padding="10">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <RadioButton x:Name="rbHits" Content="🔥 Хиты продаж" GroupName="OffersGroup" 
+                             Margin="20" FontSize="14" IsChecked="True" Checked="Filter_Changed"/>
+                <RadioButton x:Name="rbNews" Content="✨ Новинки" GroupName="OffersGroup" 
+                             Margin="20" FontSize="14" Checked="Filter_Changed"/>
+                <RadioButton x:Name="rbPopular" Content="📊 Популярные (по просмотрам)" 
+                             GroupName="OffersGroup" Margin="20" FontSize="14" Checked="Filter_Changed"/>
+                <RadioButton x:Name="rbBestSellers" Content="🏆 Лидеры продаж" 
+                             GroupName="OffersGroup" Margin="20" FontSize="14" Checked="Filter_Changed"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl x:Name="icProducts">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource ProductCardStyle}" Margin="10">
+                            <StackPanel>
+                                <Image Source="{Binding MainImageUrl, Converter={StaticResource ImagePathConverter}}" 
+       Height="150" Stretch="Uniform"/>
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" TextWrapping="Wrap" Margin="5"/>
+                                <TextBlock Text="{Binding BrandName}" FontSize="12" Foreground="Gray" Margin="5,0"/>
+                                <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:f2} ₽}" 
+                                           Foreground="{StaticResource PrimaryColor}" FontWeight="Bold" Margin="5,5"/>
+                                <Button Content="В корзину" Style="{StaticResource PrimaryButtonStyle}" 
+                                        Margin="5,10,5,5" Click="AddToCart_Click" Tag="{Binding Id}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

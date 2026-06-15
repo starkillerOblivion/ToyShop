@@ -1,0 +1,162 @@
+﻿<Page x:Class="ToyShop.Pages.ProductDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ToyShop.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      xmlns:converters="clr-namespace:ToyShop.Converters"
+      Title="Товар">
+    <Page.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVis"/>
+    </Page.Resources>
+    <Grid Background="{StaticResource BackgroundColor}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.5*"/>
+                            <ColumnDefinition Width="2*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Margin="10">
+                            <StackPanel>
+                                <Image x:Name="imgMain" Height="300" Stretch="Uniform"/>
+                                <ListBox x:Name="lbImages" Height="80" ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                                         SelectionChanged="LbImages_SelectionChanged">
+                                    <ListBox.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ListBox.ItemsPanel>
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Image Source="{Binding ImageUrl, Converter={StaticResource ImagePathConverter}}" 
+       Width="70" Height="70" Margin="5" Stretch="Uniform"/>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="10">
+                            <TextBlock x:Name="tbName" FontSize="28" FontWeight="Bold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="tbBrand" FontSize="14" Foreground="Gray" Margin="0,5,0,10"/>
+                            <TextBlock x:Name="tbArticle" FontSize="12" Foreground="Gray"/>
+                            <TextBlock x:Name="tbMaterial" Margin="0,10,0,0"/>
+                            <TextBlock x:Name="tbSize"/>
+                            <TextBlock x:Name="tbWeight"/>
+                            <TextBlock x:Name="tbQuantity" Margin="0,10,0,0" FontWeight="Bold"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                <TextBlock x:Name="tbFinalPrice" FontSize="32" FontWeight="Bold" 
+                                           Foreground="{StaticResource PrimaryColor}"/>
+                                <TextBlock x:Name="tbOldPrice" FontSize="20" TextDecorations="StrikeThrough" 
+                                           Foreground="Gray" VerticalAlignment="Bottom" Margin="15,0,0,5"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                <Button x:Name="btnAddToCart" Content="В корзину" Style="{StaticResource PrimaryButtonStyle}"
+                                        Width="120" Click="BtnAddToCart_Click"/>
+                                <Button x:Name="btnAddToFavorite" Content="❤ В избранное" Style="{StaticResource SecondaryButtonStyle}"
+                                        Width="Auto" Margin="15,0,0,0" Click="BtnAddToFavorite_Click"/>
+                                <Button Content="⇄ Сравнить" Style="{StaticResource SecondaryButtonStyle}" 
+        Width="120" Margin="15,0,0,0" Click="BtnAddToCompare_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!--<Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="С этим товаром также покупают" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+                        <ItemsControl x:Name="icAlsoBought">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource ProductCardStyle}" Width="180" Margin="5">
+                                        <StackPanel>
+                                            <Image Source="{Binding MainImageUrl}" Height="100" Stretch="Uniform"/>
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap" Margin="5"/>
+                                            <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:f2} ₽}" 
+                                                       Foreground="{StaticResource PrimaryColor}"/>
+                                            <Button Content="В корзину" Style="{StaticResource PrimaryButtonStyle}"
+                                                    Margin="5" Click="AddToCartFromAlso_Click" Tag="{Binding Id}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>-->
+
+                <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,20">
+                    <StackPanel>
+                        <TextBlock Text="Отзывы" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                        <Border x:Name="addReviewPanel" Background="#FFF9F9F9" Padding="15" CornerRadius="6" Margin="0,0,0,15"
+                                Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock Text="Оставить отзыв" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <Label Content="Оценка (1-5)"/>
+                                <ComboBox x:Name="cmbRating" Width="100" Margin="0,5,0,10">
+                                    <ComboBoxItem Content="5" IsSelected="True"/>
+                                    <ComboBoxItem Content="4"/>
+                                    <ComboBoxItem Content="3"/>
+                                    <ComboBoxItem Content="2"/>
+                                    <ComboBoxItem Content="1"/>
+                                </ComboBox>
+                                <Label Content="Достоинства"/>
+                                <TextBox x:Name="tbAdvantages" Margin="0,5,0,10" Height="60" TextWrapping="Wrap"/>
+                                <Label Content="Недостатки"/>
+                                <TextBox x:Name="tbDisadvantages" Margin="0,5,0,10" Height="60" TextWrapping="Wrap"/>
+                                <Label Content="Комментарий"/>
+                                <TextBox x:Name="tbComment" Margin="0,5,0,15" Height="80" TextWrapping="Wrap"/>
+                                <Button Content="Отправить отзыв" Style="{StaticResource PrimaryButtonStyle}"
+                                        Width="150" Click="BtnSubmitReview_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <ItemsControl x:Name="icReviews">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#EEE" BorderThickness="0,0,0,1" Padding="10">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding UserName}" FontWeight="Bold" Margin="0,0,10,0"/>
+                                                <TextBlock Text="{Binding Rating, StringFormat='Оценка: {0}/5'}" Foreground="#FF9800"/>
+                                                <TextBlock Text="{Binding CreatedAt, StringFormat='dd.MM.yyyy'}" Margin="15,0,0,0" Foreground="Gray"/>
+                                                <TextBlock Text="✓ Покупка подтверждена" Foreground="Green" Margin="15,0,0,0"
+                                                           Visibility="{Binding IsVerifiedPurchase, Converter={StaticResource BoolToVis}}"/>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Advantages}" FontWeight="SemiBold" Foreground="Green" 
+                                                       Margin="0,5,0,0" Visibility="{Binding HasAdvantages, Converter={StaticResource BoolToVis}}"/>
+                                            <TextBlock Text="{Binding Disadvantages}" FontWeight="SemiBold" Foreground="Red" 
+                                                       Visibility="{Binding HasDisadvantages, Converter={StaticResource BoolToVis}}"/>
+                                            <TextBlock Text="{Binding Comment}" Margin="0,5,0,5" TextWrapping="Wrap"/>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="👍" Tag="{Binding Id}" Click="BtnLike_Click" 
+            Background="Transparent" BorderThickness="0" Margin="0,0,5,0"/>
+                                                <TextBlock Text="{Binding LikesCount}" Margin="0,0,15,0"/>
+                                                <Button Content="👎" Tag="{Binding Id}" Click="BtnDislike_Click" 
+            Background="Transparent" BorderThickness="0"/>
+                                                <TextBlock Text="{Binding DislikesCount}" Margin="5,0,0,0"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
